@@ -1,0 +1,241 @@
+/* =====================================================
+   WRAPPER
+===================================================== */
+
+.wrapper{
+
+    width:100%;
+
+    margin-top:0px;
+
+    overflow:hidden;
+}
+
+/* =====================================================
+   BUILDING
+===================================================== */
+
+.building{
+
+    display:grid;
+
+    grid-template-columns:
+        1.3fr
+        1.4fr
+        1fr;
+
+    gap:5px;
+}
+
+/* =====================================================
+   COMMON STYLE
+===================================================== */
+
+.section{
+
+    position:relative;
+
+    height:40px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    border-radius:10px;
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    border:1px solid rgba(255,255,255,.18);
+
+    box-shadow:
+        inset 0 2px 12px rgba(255,255,255,.08),
+        inset 0 -8px 18px rgba(0,0,0,.25),
+        0 8px 18px rgba(0,0,0,.25);
+}
+
+/* Top Light */
+
+.section::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:12px;
+
+    background:rgba(255,255,255,.12);
+}
+
+/* Bottom Shadow */
+
+.section::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:0;
+
+    left:0;
+
+    width:100%;
+
+    height:20px;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.35),
+            transparent
+        );
+}
+
+/* =====================================================
+   WAITING
+===================================================== */
+
+.waiting{
+
+    background:
+        linear-gradient(
+            180deg,
+            #8b7d63,
+            #6f624d
+        );
+}
+
+/* =====================================================
+   TICKET
+===================================================== */
+
+.ticket{
+
+    background:
+        linear-gradient(
+            180deg,
+            #4d5966,
+            #2d3642
+        );
+}
+
+/* =====================================================
+   EXIT
+===================================================== */
+
+.exit{
+
+    background:
+        linear-gradient(
+            180deg,
+            #556b57,
+            #314634
+        );
+}
+
+/* =====================================================
+   HOVER
+===================================================== */
+
+.section:hover{
+
+    transform:
+        translateY(-6px)
+        scale(1.02);
+
+    box-shadow:
+        0 18px 30px rgba(0,0,0,.35);
+
+    border-color:#60a5fa;
+}
+
+
+
+/* =====================================================
+   SECTION LABEL
+===================================================== */
+
+.sectionLabel {
+    position: relative;
+
+    z-index: 5;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   EXIT BUILDING CAMERAS
+===================================================== */
+
+.waitingCamera,
+.ticketCamera,
+.exitCamera {
+    position: absolute !important;
+
+    z-index: 20;
+
+    transform-origin: center;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   WAITING HALL CAMERA
+===================================================== */
+
+.waitingCamera {
+    right: 12px;
+
+    top: 10%;
+
+    transform: translateY(-50%);
+}
+
+
+/* =====================================================
+   TICKET COUNTER CAMERA
+===================================================== */
+
+.ticketCamera {
+    right: 12px;
+
+    top: 10%;
+
+    transform: translateY(-50%);
+}
+
+
+/* =====================================================
+   EXIT GATE CAMERA
+===================================================== */
+
+.exitCamera {
+    right: 12px;
+
+    top: 10%;
+
+    transform: translateY(-50%);
+}

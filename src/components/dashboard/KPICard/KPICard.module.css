@@ -1,0 +1,147 @@
+.card{
+
+    flex:1 1 0;
+    min-width:0;
+    padding:clamp(8px,1vw,18px);
+    border-radius:clamp(8px,.8vw,16px);
+    background:white;
+    border:1px solid #e2e8f0;
+    transition:.3s;
+    cursor:pointer;
+    overflow:hidden;
+}
+
+.card:hover{
+
+    transform:translateY(-3px);
+    box-shadow:
+        0 12px 25px rgba(0,0,0,.12);
+}
+
+.title{
+
+    font-size:clamp(8px,.8vw,13px);
+
+    white-space:nowrap;
+}
+
+.value{
+
+    font-size:clamp(12px,1.5vw,28px);
+
+    font-weight:700;
+}
+
+
+
+/* ==========================================================
+   KPI ICON WRAPPER
+========================================================== */
+
+.iconWrapper{
+
+    width:42px !important;
+
+    height:42px !important;
+
+    min-width:42px;
+
+    min-height:42px;
+
+    transition:.3s;
+}
+
+/* ===========================
+   1400px
+=========================== */
+
+@media (max-width:1400px){
+
+    .iconWrapper{
+
+        width:40px !important;
+
+        height:40px !important;
+
+        min-width:40px;
+
+        min-height:40px;
+    }
+
+}
+
+/* ===========================
+   1200px
+=========================== */
+
+@media (max-width:1200px){
+
+    .iconWrapper{
+
+        width:38px !important;
+
+        height:38px !important;
+
+        min-width:38px;
+
+        min-height:38px;
+    }
+
+}
+
+/* ===========================
+   992px
+=========================== */
+
+@media (max-width:992px){
+
+    .iconWrapper{
+
+        width:36px !important;
+
+        height:36px !important;
+
+        min-width:36px;
+
+        min-height:36px;
+    }
+
+}
+
+/* ===========================
+   768px
+=========================== */
+
+@media (max-width:768px){
+
+    .iconWrapper{
+
+        width:32px !important;
+
+        height:32px !important;
+
+        min-width:32px;
+
+        min-height:32px;
+    }
+
+}
+
+/* ===========================
+   576px
+=========================== */
+
+@media (max-width:576px){
+
+    .iconWrapper{
+
+        width:28px !important;
+
+        height:28px !important;
+
+        min-width:28px;
+
+        min-height:28px;
+    }
+
+}

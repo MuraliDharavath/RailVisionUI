@@ -1,0 +1,733 @@
+/* =====================================================
+   WRAPPER
+===================================================== */
+
+.wrapper{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    
+    background:#595959;
+    box-shadow:
+        0 12px 40px rgba(0,0,0,.45);
+}
+
+
+/* =====================================================
+   ROOF
+===================================================== */
+
+
+
+
+
+
+
+/* =====================================================
+   BUILDING AREA
+===================================================== */
+
+
+
+.building{
+
+    display:grid;
+    grid-template-columns:
+        1.1fr
+        2fr
+        1fr
+        1fr;
+
+    gap:clamp(4px,0.8vw,18px);
+
+    padding:clamp(4px,0.8vw,8px);
+
+    align-items:center;
+
+    min-height:clamp(42px,5vw,60px);
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #8f8a82 0px,
+            #8f8a82 46px,
+            #807a72 46px,
+            #807a72 48px
+        );
+
+    border-bottom:2px solid rgba(255,255,255,.15);
+}
+
+
+
+/* =====================================================
+   COMMON BUILDING STYLE
+===================================================== */
+
+.ticketHall,
+.waitingHall,
+.stationOffice,
+.shops{
+
+    position:relative;
+
+    height:clamp(34px,4vw,60px);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    border-radius:clamp(8px,.8vw,12px);
+
+    color:white;
+
+    font-weight:800;
+
+    font-size:clamp(10px,.9vw,14px);
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+    border:1px solid rgba(255,255,255,.18);
+
+    box-shadow:
+        inset 0 2px 18px rgba(255,255,255,.08),
+        inset 0 -10px 20px rgba(0,0,0,.25),
+        0 10px 25px rgba(0,0,0,.35);
+
+    transition:.35s;
+}
+
+
+
+
+
+/* Top Highlight */
+
+.ticketHall::before,
+.waitingHall::before,
+.stationOffice::before,
+.shops::before{
+
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:10px;
+    background:rgba(255,255,255,.12);
+}
+
+
+/* Bottom Shadow */
+
+.ticketHall::after,
+.waitingHall::after,
+.stationOffice::after,
+.shops::after{
+
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:100%;
+    height:18px;
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.35),
+            transparent
+        );
+}
+
+
+/* =====================================================
+   TICKET HALL
+===================================================== */
+
+.ticketHall{
+     position:relative;
+    background:
+        linear-gradient(
+            180deg,
+            #596069,
+            #343a40
+        );
+}
+/* =====================================================
+   WRAPPER
+===================================================== */
+
+.wrapper{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+    background:#595959;
+
+    box-shadow:
+        0 12px 40px rgba(0,0,0,.45);
+}
+
+
+/* =====================================================
+   ROOF
+===================================================== */
+
+.roof{
+
+    height:22px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #7b7b7b,
+            #575757 40%,
+            #343434
+        );
+
+    border-bottom:2px solid #2c2c2c;
+
+    box-shadow:
+        inset 0 3px rgba(255,255,255,.15);
+}
+
+
+/* =====================================================
+   BUILDING AREA
+===================================================== */
+
+
+
+.building{
+
+    display:grid;
+
+    grid-template-columns:
+        1.1fr
+        2fr
+        1fr
+        1fr;
+
+    gap:clamp(4px,0.8vw,18px);
+
+    padding:clamp(4px,0.8vw,8px);
+
+    align-items:center;
+
+    min-height:clamp(42px,5vw,60px);
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #8f8a82 0px,
+            #8f8a82 46px,
+            #807a72 46px,
+            #807a72 48px
+        );
+
+    border-bottom:2px solid rgba(255,255,255,.15);
+}
+
+
+
+/* =====================================================
+   COMMON BUILDING STYLE
+===================================================== */
+
+.ticketHall,
+.waitingHall,
+.stationOffice,
+.shops{
+
+    position:relative;
+
+    height:clamp(34px,4vw,60px);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    border-radius:clamp(8px,.8vw,12px);
+
+    color:white;
+
+    font-weight:800;
+
+    font-size:clamp(10px,.9vw,14px);
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+    border:1px solid rgba(255,255,255,.18);
+
+    box-shadow:
+        inset 0 2px 18px rgba(255,255,255,.08),
+        inset 0 -10px 20px rgba(0,0,0,.25),
+        0 10px 25px rgba(0,0,0,.35);
+
+    transition:.35s;
+}
+
+
+
+
+
+/* Top Highlight */
+
+.ticketHall::before,
+.waitingHall::before,
+.stationOffice::before,
+.shops::before{
+
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:10px;
+    background:rgba(255,255,255,.12);
+}
+
+
+/* Bottom Shadow */
+
+.ticketHall::after,
+.waitingHall::after,
+.stationOffice::after,
+.shops::after{
+
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:100%;
+    height:18px;
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.35),
+            transparent
+        );
+}
+
+
+/* =====================================================
+   TICKET HALL
+===================================================== */
+
+.ticketHall{
+     position:relative;
+    background:
+        linear-gradient(
+            180deg,
+            #596069,
+            #343a40
+        );
+}
+.ticketTitle{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    color:white;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    text-shadow:
+        0 2px 5px rgba(0,0,0,.5);
+}
+
+
+
+.ticketCamera{
+    position:absolute;
+    top:clamp(3px,.6vw,8px);
+    left:clamp(3px,.6vw,8px);
+    z-index:20;
+}
+
+/* =====================================================
+   WAITING HALL
+===================================================== */
+
+.waitingHall{
+
+    background:
+        linear-gradient(
+            180deg,
+            #9b8d73,
+            #756952
+        );
+}
+.waitingCamera{
+    position:absolute;
+    top:clamp(3px,.6vw,8px);
+    right:clamp(3px,.6vw,8px);
+    z-index:20;
+}
+
+/* =====================================================
+   STATION OFFICE
+===================================================== */
+
+.stationOffice{
+
+    background:
+        linear-gradient(
+            180deg,
+            #5e6770,
+            #394049
+        );
+}
+.officeCamera{
+    position:absolute;
+    top:clamp(3px,.6vw,8px);
+    left:clamp(3px,.6vw,8px);
+    z-index:20;
+}
+
+
+/* =====================================================
+   SHOPS
+===================================================== */
+
+.shops{
+
+    background:
+        linear-gradient(
+            180deg,
+            #766548,
+            #564733
+        );
+}
+.shopCamera{
+
+    position:absolute;
+    top:clamp(3px,.6vw,8px);
+    left:clamp(3px,.6vw,8px);
+    z-index:20;
+}
+
+
+/* =====================================================
+   HOVER
+===================================================== */
+
+.ticketHall:hover,
+.waitingHall:hover,
+.stationOffice:hover,
+.shops:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 16px 30px rgba(0,0,0,.45),
+        inset 0 2px 18px rgba(255,255,255,.12);
+}
+
+
+/* =====================================================
+   PASSENGER CONCOURSE
+===================================================== */
+
+.concourse{
+
+    min-height:clamp(18px,2vw,28px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+    font-size:clamp(10px,.9vw,16px);
+    color:#bdb8b0;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #d7d2cb 0px,
+            #d7d2cb 38px,
+            #cac4bd 38px,
+            #cac4bd 40px
+        );
+    border-top:2px solid #b7b1a8;
+
+    border-bottom:2px solid rgba(0,0,0,.15);
+}
+
+
+
+.waitingTitle,
+.officeTitle,
+.shopTitle{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:90%;
+    text-align:center;
+    color:white;
+    font-size:clamp(6px,0.7vw,12px);
+    font-weight:700;
+    letter-spacing:clamp(.2px,.08vw,1px);
+    text-transform:uppercase;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    text-shadow:0 2px 6px rgba(0,0,0,.45);
+}
+
+
+
+.ticketTitle{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:90%;
+    text-align:center;
+    color:white;
+    font-size:clamp(6px,0.7vw,12px);
+    font-weight:700;
+    letter-spacing:clamp(.2px,.08vw,1px);
+    text-transform:uppercase;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    text-shadow:0 2px 5px rgba(0,0,0,.5);
+}
+
+
+
+
+
+
+.ticketCamera{
+    position:absolute;
+    top:clamp(3px,.6vw,8px);
+    left:clamp(3px,.6vw,8px);
+    z-index:20;
+}
+
+/* =====================================================
+   WAITING HALL
+===================================================== */
+
+.waitingHall{
+
+    background:
+        linear-gradient(
+            180deg,
+            #9b8d73,
+            #756952
+        );
+}
+.waitingCamera{
+    position:absolute;
+    top:clamp(3px,.6vw,8px);
+    right:clamp(3px,.6vw,8px);
+    z-index:20;
+}
+
+/* =====================================================
+   STATION OFFICE
+===================================================== */
+
+.stationOffice{
+
+    background:
+        linear-gradient(
+            180deg,
+            #5e6770,
+            #394049
+        );
+}
+.officeCamera{
+    position:absolute;
+    top:clamp(3px,.6vw,8px);
+    left:clamp(3px,.6vw,8px);
+    z-index:20;
+}
+
+
+/* =====================================================
+   SHOPS
+===================================================== */
+
+.shops{
+
+    background:
+        linear-gradient(
+            180deg,
+            #766548,
+            #564733
+        );
+}
+.shopCamera{
+
+    position:absolute;
+    top:clamp(3px,.6vw,8px);
+    left:clamp(3px,.6vw,8px);
+    z-index:20;
+}
+
+
+/* =====================================================
+   HOVER
+===================================================== */
+
+.ticketHall:hover,
+.waitingHall:hover,
+.stationOffice:hover,
+.shops:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 16px 30px rgba(0,0,0,.45),
+        inset 0 2px 18px rgba(255,255,255,.12);
+}
+
+
+/* =====================================================
+   PASSENGER CONCOURSE
+===================================================== */
+
+.concourse{
+
+    min-height:clamp(18px,2vw,28px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+    font-size:clamp(10px,.9vw,16px);
+    color:#bdb8b0;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #d7d2cb 0px,
+            #d7d2cb 38px,
+            #cac4bd 38px,
+            #cac4bd 40px
+        );
+    border-top:2px solid #b7b1a8;
+
+    border-bottom:2px solid rgba(0,0,0,.15);
+}
+
+
+
+
+
+/* Respinsive section */
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width:1200px){
+
+    .building{
+
+        grid-template-columns:
+            1fr
+            1.5fr
+            1fr
+            1fr;
+    }
+
+}
+
+@media (max-width:992px){
+
+    .building{
+
+        gap:10px;
+
+        padding:8px;
+    }
+
+}
+
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width:768px){
+
+    .building{
+
+        grid-template-columns:
+            1.1fr
+            2fr
+            1fr
+            1fr;
+
+        gap:4px;
+
+        padding:4px;
+    }
+
+    .ticketHall,
+    .waitingHall,
+    .stationOffice,
+    .shops{
+
+        height:30px;
+
+        font-size:10px;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width:480px){
+
+    .building{
+
+        grid-template-columns:
+            1.1fr
+            2fr
+            1fr
+            1fr;
+
+        gap:2px;
+
+        padding:2px;
+    }
+
+    .ticketHall,
+    .waitingHall,
+    .stationOffice,
+    .shops{
+
+        height:24px;
+
+        font-size:8px;
+    }
+
+}

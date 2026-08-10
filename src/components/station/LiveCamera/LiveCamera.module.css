@@ -1,0 +1,611 @@
+/* =========================================================
+   LIVE CAMERA SECTION
+========================================================= */
+
+.section {
+  width: 100%;
+
+  margin-top: clamp(14px, 2vw, 24px);
+
+  padding: clamp(10px, 1.5vw, 20px);
+
+  background: rgba(18, 22, 33, 0.92);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: clamp(8px, 1vw, 14px);
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: clamp(6px, 1vw, 16px);
+
+  margin-bottom: clamp(10px, 1.2vw, 16px);
+}
+
+
+.title {
+  margin: 0;
+
+  color: #f8fafc;
+
+  font-size: clamp(14px, 1.3vw, 22px);
+
+  line-height: 1.2;
+
+  font-weight: 700;
+}
+
+
+.subtitle {
+  margin: clamp(2px, 0.4vw, 4px) 0 0;
+
+  color: #94a3b8;
+
+  font-size: clamp(9px, 0.8vw, 14px);
+
+  line-height: 1.3;
+}
+
+
+/* =========================================================
+   LIVE STATUS
+========================================================= */
+
+.liveStatus {
+  display: flex;
+
+  align-items: center;
+
+  gap: clamp(4px, 0.4vw, 6px);
+
+  padding:
+    clamp(4px, 0.4vw, 6px)
+    clamp(7px, 0.7vw, 10px);
+
+  border-radius: 999px;
+
+  background: rgba(34, 197, 94, 0.1);
+
+  border: 1px solid rgba(34, 197, 94, 0.2);
+
+  color: #22c55e;
+
+  font-size: clamp(8px, 0.7vw, 12px);
+
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  flex-shrink: 0;
+}
+
+
+.liveDot {
+  width: clamp(5px, 0.45vw, 7px);
+
+  height: clamp(5px, 0.45vw, 7px);
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+
+  box-shadow: 0 0 8px #22c55e;
+
+  animation: livePulse 1.2s infinite;
+}
+
+
+@keyframes livePulse {
+
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* =========================================================
+   CAMERA VIEWPORT
+========================================================= */
+
+.viewport {
+  width: 100%;
+
+  position: relative;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+  scrollbar-width: none;
+}
+
+
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* =========================================================
+   MOVING TRACK
+========================================================= */
+
+.track {
+  display: flex;
+
+  align-items: stretch;
+
+  width: max-content;
+
+  gap: clamp(8px, 1vw, 14px);
+
+  animation: cameraLoop 45s linear infinite;
+
+  will-change: transform;
+}
+
+
+/* =========================================================
+   CONTINUOUS CAMERA LOOP
+========================================================= */
+
+@keyframes cameraLoop {
+
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 7px));
+  }
+}
+
+
+/* =========================================================
+   CAMERA CARD
+========================================================= */
+
+.cameraCard {
+  width: clamp(
+    120px,
+    16vw,
+    220px
+  );
+
+  flex-shrink: 0;
+
+  box-sizing: border-box;
+
+  padding: clamp(7px, 0.8vw, 10px);
+
+  border-radius: clamp(7px, 0.7vw, 10px);
+
+  background: rgba(255, 255, 255, 0.04);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+.cameraCard:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(59, 130, 246, 0.6);
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================================
+   CAMERA HEADER
+========================================================= */
+
+.cameraHeader {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 4px;
+
+  margin-bottom: clamp(5px, 0.6vw, 8px);
+
+  color: #e2e8f0;
+
+  font-size: clamp(8px, 0.75vw, 12px);
+
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+}
+
+
+.cameraHeader > span:first-child {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   CAMERA STATUS
+========================================================= */
+
+.online,
+.offline {
+  flex-shrink: 0;
+
+  font-size: clamp(7px, 0.6vw, 10px);
+
+  white-space: nowrap;
+}
+
+
+.online {
+  color: #22c55e;
+}
+
+
+.offline {
+  color: #ef4444;
+}
+
+
+/* =========================================================
+   CAMERA PREVIEW
+========================================================= */
+
+.cameraPreview {
+  width: 100%;
+
+  height: clamp(
+    58px,
+    7vw,
+    120px
+  );
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-direction: column;
+
+  gap: clamp(2px, 0.4vw, 5px);
+
+  box-sizing: border-box;
+
+  border-radius: clamp(5px, 0.6vw, 7px);
+
+  background:
+    linear-gradient(
+      135deg,
+      #111827,
+      #1e293b
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   CAMERA ICON
+========================================================= */
+
+.cameraIcon {
+  font-size: clamp(
+    18px,
+    2.5vw,
+    38px
+  );
+
+  line-height: 1;
+
+  opacity: 0.8;
+}
+
+
+.cameraNumber {
+  color: #94a3b8;
+
+  font-size: clamp(
+    7px,
+    0.6vw,
+    10px
+  );
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   CAMERA INFORMATION
+========================================================= */
+
+.cameraInfo {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 4px;
+
+  margin-top: clamp(5px, 0.6vw, 8px);
+
+  color: #cbd5e1;
+
+  font-size: clamp(
+    7px,
+    0.6vw,
+    10px
+  );
+
+  white-space: nowrap;
+
+  overflow: hidden;
+}
+
+
+.cameraInfo span {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (max-width: 1400px) {
+
+  .cameraCard {
+    width: 190px;
+  }
+
+}
+
+
+/* =========================================================
+   LAPTOP
+========================================================= */
+
+@media (max-width: 1200px) {
+
+  .section {
+    padding: 14px;
+  }
+
+  .cameraCard {
+    width: 170px;
+  }
+
+  .track {
+    gap: 10px;
+  }
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 992px) {
+
+  .section {
+    padding: 12px;
+  }
+
+  .cameraCard {
+    width: 150px;
+  }
+
+  .cameraPreview {
+    height: 80px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .header {
+    margin-bottom: 10px;
+  }
+
+  .cameraCard {
+    width: 140px;
+  }
+
+  .cameraPreview {
+    height: 72px;
+  }
+
+  .track {
+    gap: 8px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 576px) {
+
+  .section {
+    padding: 10px;
+
+    border-radius: 9px;
+  }
+
+  .title {
+    font-size: 14px;
+  }
+
+  .subtitle {
+    font-size: 9px;
+  }
+
+  .liveStatus {
+    padding: 4px 7px;
+
+    font-size: 8px;
+  }
+
+  .cameraCard {
+    width: 125px;
+
+    padding: 7px;
+  }
+
+  .cameraPreview {
+    height: 64px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+
+  .section {
+    padding: 8px;
+  }
+
+  .header {
+    gap: 5px;
+  }
+
+  .title {
+    font-size: 13px;
+  }
+
+  .subtitle {
+    display: none;
+  }
+
+  .liveStatus {
+    padding: 3px 6px;
+
+    font-size: 7px;
+  }
+
+  .cameraCard {
+    width: 115px;
+
+    padding: 6px;
+  }
+
+  .cameraPreview {
+    height: 58px;
+  }
+
+  .cameraInfo {
+    font-size: 7px;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SMALL DEVICES
+========================================================= */
+
+@media (max-width: 360px) {
+
+  .section {
+    padding: 6px;
+  }
+
+  .title {
+    font-size: 12px;
+  }
+
+  .liveStatus {
+    font-size: 7px;
+
+    padding: 3px 5px;
+  }
+
+  .cameraCard {
+    width: 105px;
+  }
+
+  .cameraPreview {
+    height: 52px;
+  }
+
+  .cameraInfo {
+    font-size: 6px;
+  }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .track {
+    animation: none;
+  }
+
+  .liveDot {
+    animation: none;
+  }
+
+}
+
+

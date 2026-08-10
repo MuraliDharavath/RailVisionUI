@@ -1,0 +1,130 @@
+.kpiSection{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    flex-wrap:nowrap;
+    gap:clamp(6px,1vw,16px);
+    margin-bottom:clamp(12px,2vw,24px);
+    overflow:hidden;
+}
+
+/* ==========================================================
+   KPI ICON
+========================================================== */
+
+.kpiIcon{
+
+    font-size:clamp(16px,1.8vw,28px);
+
+    transition:.3s;
+
+    flex-shrink:0;
+} 
+
+.kpiTitle{
+
+    font-size:clamp(10px,.8vw,14px);
+}
+
+.kpiValue{
+
+    font-size:clamp(16px,2vw,28px);
+
+    font-weight:700;
+}
+
+
+.iconWrapper{
+
+    width:clamp(34px,4vw,52px);
+
+    height:clamp(34px,4vw,52px);
+}
+
+
+
+
+/* ==========================================================
+   KPI ICON
+========================================================== */
+
+.kpiIcon{
+    font-size: 26px;
+    transition: .3s ease;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===========================
+   Laptop (1400px)
+=========================== */
+
+@media (max-width: 1400px){
+
+    .kpiIcon{
+        font-size: 24px;
+    }
+
+}
+
+/* ===========================
+   Small Laptop (1200px)
+=========================== */
+
+@media (max-width: 1200px){
+
+    .kpiIcon{
+        font-size: 22px;
+    }
+
+}
+
+/* ===========================
+   Tablet (992px)
+=========================== */
+
+@media (max-width: 992px){
+
+    .kpiIcon{
+        font-size: 20px;
+    }
+
+}
+
+/* ===========================
+   Large Mobile (768px)
+=========================== */
+
+@media (max-width: 768px){
+
+    .kpiIcon{
+        font-size: 15px;
+    }
+
+}
+
+/* ===========================
+   Mobile (576px)
+=========================== */
+
+@media (max-width: 576px){
+
+    .kpiIcon{
+        font-size: 15px;
+    }
+
+}
+
+/* ===========================
+   Small Mobile (420px)
+=========================== */
+
+@media (max-width: 420px){
+
+    .kpiIcon{
+        font-size: 15px;
+    }
+
+}

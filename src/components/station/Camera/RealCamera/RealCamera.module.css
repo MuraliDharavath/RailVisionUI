@@ -1,0 +1,129 @@
+.camera{
+
+    position:absolute;
+
+    left:92px;
+
+    top:10px;
+
+    width:96px;
+
+    height:76px;
+}
+
+.body{
+
+    position:absolute;
+
+    top:12px;
+
+    left:0;
+
+    width:84px;
+
+    height:52px;
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fafafa,
+            #ececec 45%,
+            #d8d8d8
+        );
+
+    border:1px solid #c9c9c9;
+
+    box-shadow:
+        inset 0 2px rgba(255,255,255,.9),
+        inset 0 -4px 8px rgba(0,0,0,.08),
+        0 6px 12px rgba(0,0,0,.2);
+}
+
+
+.hood{
+
+    position:absolute;
+
+    left:-2px;
+
+    top:0;
+
+    width:92px;
+
+    height:22px;
+
+    border-radius:12px 12px 6px 6px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #444,
+            #111
+        );
+
+    z-index:5;
+}
+
+
+
+.hoodInner{
+
+    position:absolute;
+
+    left:6px;
+
+    top:6px;
+
+    width:78px;
+
+    height:10px;
+
+    border-radius:8px;
+
+    background:#262626;
+
+    z-index:6;
+}
+
+
+.brandStrip{
+
+    position:absolute;
+
+    left:12px;
+
+    top:12px;
+
+    width:42px;
+
+    height:4px;
+
+    border-radius:3px;
+
+    background:#d5d5d5;
+}
+
+
+.bottomHousing{
+
+    position:absolute;
+
+    left:16px;
+
+    bottom:-7px;
+
+    width:52px;
+
+    height:10px;
+
+    border-radius:0 0 8px 8px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #d7d7d7,
+            #bbbbbb
+        );
+}

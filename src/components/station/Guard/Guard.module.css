@@ -1,0 +1,177 @@
+/* ==========================================================
+   GUARD WRAPPER
+========================================================== */
+
+.guardWrapper {
+
+    position: absolute;
+
+    top: -2px;
+
+    z-index: 120;
+
+    cursor: pointer;
+
+    transition: all .25s ease;
+
+    transform-origin: center;
+}
+
+/* ==========================================================
+   GUARD ICON
+========================================================== */
+
+.guardIcon{
+
+    font-size:30px;
+
+    color:#2563eb;
+
+    filter:
+        drop-shadow(0 3px 6px rgba(0,0,0,.45));
+
+    animation:guardWalk .7s ease-in-out infinite alternate;
+
+    transition:.3s;
+}
+.guardLow {
+    color: #2563eb;
+}
+
+.guardMedium {
+    color: #f59e0b;
+}
+
+.guardHigh {
+    color: #ef4444;
+}
+/* ==========================================================
+   HOVER
+========================================================== */
+
+.guardWrapper:hover .guardIcon {
+
+    transform: scale(1.18);
+
+    color: #1d4ed8;
+
+    filter:
+        drop-shadow(0 0 10px rgba(37,99,235,.8));
+}
+
+/* ==========================================================
+   WALKING
+========================================================== */
+
+@keyframes guardWalk {
+
+    from {
+
+        transform: translateY(0px);
+
+    }
+
+    to {
+
+        transform: translateY(-2px);
+
+    }
+
+}
+
+/* ==========================================================
+   RISK COLORS
+========================================================== */
+
+.guardLow {
+
+    color: #22c55e;
+}
+
+.guardMedium {
+
+    color: #f59e0b;
+}
+
+.guardHigh {
+
+    color: #ef4444;
+
+    animation:
+        emergencyPulse .6s infinite alternate,
+        guardWalk .7s ease-in-out infinite alternate;
+}
+
+/* ==========================================================
+   EMERGENCY
+========================================================== */
+
+@keyframes emergencyPulse {
+
+    from {
+
+        filter:
+            drop-shadow(0 0 3px rgba(239,68,68,.5));
+    }
+
+    to {
+
+        filter:
+            drop-shadow(0 0 12px rgba(239,68,68,1));
+    }
+
+}
+
+/* ==========================================================
+   RUNNING
+========================================================== */
+
+.guardRunning {
+
+    animation:
+        guardRun .18s linear infinite,
+        emergencyPulse .5s infinite alternate;
+}
+
+@keyframes guardRun {
+
+    from {
+
+        transform: translateY(0px);
+    }
+
+    to {
+
+        transform: translateY(-4px);
+    }
+
+}
+
+
+
+/* ==========================================
+   GUARD OBSERVING
+========================================== */
+
+.guardWaiting{
+
+    animation:
+        observe 1.4s ease-in-out infinite;
+
+}
+
+@keyframes observe{
+
+    0%{
+        transform: rotate(-5deg);
+    }
+
+    50%{
+        transform: rotate(5deg);
+    }
+
+    100%{
+        transform: rotate(-5deg);
+    }
+
+}

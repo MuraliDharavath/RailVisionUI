@@ -1,0 +1,137 @@
+.sidebar{
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    padding:18px 14px;
+
+    background:#0f172a;
+
+    border-right:1px solid #243447;
+
+    overflow:hidden;
+}
+
+/* ==========================================================
+   MENU
+========================================================== */
+
+.menu{
+
+    flex:1;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:10px;
+}
+
+/* ==========================================================
+   MENU ITEM
+========================================================== */
+
+.menu-item{
+
+    width:100%;
+
+    padding:14px 16px;
+
+    border-radius:14px;
+
+    color:#cbd5e1;
+
+    transition:.3s;
+
+    display:flex;
+
+    align-items:center;
+}
+
+.menu-item:hover{
+
+    background:#1e293b;
+
+    transform:translateX(4px);
+}
+
+.menu-item.active{
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    color:white;
+
+    box-shadow:
+        0 10px 25px rgba(37,99,235,.25);
+}
+
+.menu-item svg{
+
+    font-size:20px;
+
+    min-width:20px;
+}
+
+/* ==========================================================
+   TEXT
+========================================================== */
+
+.menu-text{
+
+    font-size:15px;
+
+    font-weight:600;
+
+    white-space:nowrap;
+}
+
+/* ==========================================================
+   LOGOUT
+========================================================== */
+
+.logout{
+
+    width:100%;
+
+    padding:14px 16px;
+
+    border-radius:14px;
+
+    color:#ff6b6b;
+
+    transition:.3s;
+}
+
+.logout:hover{
+
+    background:rgba(255,107,107,.12);
+
+    transform:translateX(4px);
+}
+
+/* ==========================================================
+   LARGE LAPTOP
+========================================================== */
+
+
+
+@media (max-width:1200px){
+
+.menu-text{
+
+    font-size:14px;
+}
+
+.menu-item{
+
+    padding:12px 14px;
+}
+
+}

@@ -1,0 +1,75 @@
+.camera{
+
+    position:absolute;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    animation:pulse 2s infinite;
+   
+    box-shadow:
+        0 0 10px rgba(37,99,235,.45);
+}
+
+.camera:hover{
+
+    transform:scale(1.25);
+     
+    box-shadow:
+        0 0 18px rgba(37,99,235,.7);
+}
+
+@keyframes pulse{
+
+0%{
+
+    transform:scale(1);
+}
+
+50%{
+
+    transform:scale(1.12);
+}
+
+100%{
+
+    transform:scale(1);
+}
+
+}
+
+
+
+
+
+
+
+:root{
+    --camera-scale:1;
+}
+
+@media (max-width:1200px){
+    :root{
+        --camera-scale:.9;
+    }
+}
+
+@media (max-width:768px){
+    :root{
+        --camera-scale:.75;
+    }
+}
+
+@media (max-width:480px){
+    :root{
+        --camera-scale:.3;
+    }
+}
+
+.camera{
+    transform:scale(var(--camera-scale));
+    transform-origin:center;
+}
+
+

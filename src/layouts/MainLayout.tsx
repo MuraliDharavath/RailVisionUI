@@ -8,36 +8,26 @@ import StationLayout from "../components/station/StationLayout";
 import { useCameraSimulation } from "../hooks/useCameraSimulation";
 
 const MainLayout = () => {
-  // Camera data simulation
   useCameraSimulation();
 
-  // Sidebar state for tablet/mobile
   const [opened, { toggle }] = useDisclosure(false);
 
   return (
     <AppShell
-      /* =====================================================
-         NAVBAR
-      ===================================================== */
-
       header={{
         height: 70,
       }}
 
-      /* =====================================================
-         SIDEBAR
-      ===================================================== */
-
       navbar={{
         width: 260,
 
-        // Desktop: sidebar visible
-        // Below lg: sidebar becomes collapsible
-        breakpoint: "lg",
+        // Required by Mantine
+        breakpoint: "xs",
 
+        // Sidebar closed by default on ALL devices
         collapsed: {
           mobile: !opened,
-          desktop: false,
+          desktop: !opened,
         },
       }}
 
@@ -48,8 +38,6 @@ const MainLayout = () => {
           height: "100vh",
           overflow: "hidden",
         },
-
-        /* ================= MAIN ================= */
 
         main: {
           height: "calc(100vh - 70px)",
@@ -63,8 +51,6 @@ const MainLayout = () => {
           boxSizing: "border-box",
         },
 
-        /* ================= SIDEBAR ================= */
-
         navbar: {
           height: "calc(100vh - 70px)",
 
@@ -75,9 +61,7 @@ const MainLayout = () => {
       }}
     >
 
-      {/* =====================================================
-          HEADER / NAVBAR
-      ===================================================== */}
+      {/* ================= NAVBAR ================= */}
 
       <AppShell.Header
         style={{
@@ -92,18 +76,14 @@ const MainLayout = () => {
       </AppShell.Header>
 
 
-      {/* =====================================================
-          SIDEBAR
-      ===================================================== */}
+      {/* ================= SIDEBAR ================= */}
 
       <AppShell.Navbar>
         <Sidebar />
       </AppShell.Navbar>
 
 
-      {/* =====================================================
-          MAIN CONTENT
-      ===================================================== */}
+      {/* ================= MAIN CONTENT ================= */}
 
       <AppShell.Main>
         <StationLayout />

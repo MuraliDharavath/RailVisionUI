@@ -1,5 +1,7 @@
 import { Paper } from "@mantine/core";
 
+import { useEffect, useRef, useState } from "react";
+
 import classes from "./StationLayout.module.css";
 
 import StationBuilding from "./StationBuilding/StationBuilding";
@@ -81,236 +83,377 @@ const StationLayout = () => {
 
   const { cameras } = useCameraContext();
 
+  // =======================================================
+  // FULLSCREEN
+  // =======================================================
+
+  const stationMapRef = useRef<HTMLDivElement>(null);
+
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+
+  // =======================================================
+  // FULLSCREEN CHANGE LISTENER
+  // =======================================================
+
+  useEffect(() => {
+
+    const handleFullscreenChange = () => {
+
+      const fullscreenElement = document.fullscreenElement;
+
+      setIsFullscreen(
+        fullscreenElement === stationMapRef.current
+      );
+
+    };
+
+    document.addEventListener(
+      "fullscreenchange",
+      handleFullscreenChange
+    );
+
+    return () => {
+
+      document.removeEventListener(
+        "fullscreenchange",
+        handleFullscreenChange
+      );
+
+    };
+
+  }, []);
+
+
+  // =======================================================
+  // ENTER / EXIT FULLSCREEN
+  // =======================================================
+
+  const toggleFullscreen = async () => {
+
+    try {
+
+      if (!document.fullscreenElement) {
+
+        await stationMapRef.current?.requestFullscreen();
+
+      } else {
+
+        await document.exitFullscreen();
+
+      }
+
+    } catch (error) {
+
+      console.error(
+        "Fullscreen error:",
+        error
+      );
+
+    }
+
+  };
+
+
   return (
     <Paper className={classes.container}>
 
       {/* =================================================
           STATION OVERVIEW
+          
           KPI
           ↓
-          STATION BUILDING
-          ↓
+          FULLSCREEN AREA
+              ↓
+          ENTRANCE
+              ↓
           STATION MAP
-          ↓
-          EXIT BUILDING
+              ↓
+          EXIT
       ================================================= */}
 
       <div className={classes.stationOverview}>
 
+
         {/* =================================================
             KPI SECTION
+
+            KPI stays OUTSIDE fullscreen
         ================================================= */}
 
         <div className={classes.kpiWrapper}>
+
           <KPISection />
+
         </div>
 
 
         {/* =================================================
-            TOP STATION BUILDING
-        ================================================= */}
+            FULLSCREEN STATION AREA
 
-        <div className={classes.topBuilding}>
-          <StationBuilding />
-        </div>
-
-
-        {/* =================================================
-            STATION MAP
+            Entrance
+            +
+            Station Map
+            +
+            Exit
         ================================================= */}
 
         <div
-          id="station-map"
-          className={classes.stationTracks}
+          ref={stationMapRef}
+          className={`${classes.fullscreenStation} ${
+            isFullscreen
+              ? classes.fullscreenActive
+              : ""
+          }`}
         >
 
+
           {/* =================================================
-              FOB 1
+              TOP STATION BUILDING / ENTRANCE
           ================================================= */}
 
-          <div
-            className={`${classes.fob} ${classes.fobLeft}`}
-          >
+          <div className={classes.topBuilding}>
 
-            <div className={classes.fobLabel}>
-              FOOT OVER BRIDGE 1
-            </div>
+            <StationBuilding 
+            onFullscreen={toggleFullscreen}
+            isFullscreen={isFullscreen}
+   />
 
           </div>
 
 
           {/* =================================================
-              FOB 2
+              STATION MAP
           ================================================= */}
 
           <div
-            className={`${classes.fob} ${classes.fobCenter}`}
+            id="station-map"
+            className={classes.stationTracks}
           >
 
-            <Camera
-              camera={cameras[10]}
-              className={classes.fob2Camera}
-              rotation={-90}
-            />
 
-            <div className={classes.fobLabel}>
-              FOOT OVER BRIDGE 2
-            </div>
-
-          </div>
-
-
-          {/* =================================================
-              FOB 3
-          ================================================= */}
-
-          <div
-            className={`${classes.fob} ${classes.fobRight}`}
-          >
-
-            <Camera
-              camera={cameras[16]}
-              className={classes.fob3Camera}
-              rotation={90}
-            />
-
-            <div className={classes.fobLabel}>
-              FOOT OVER BRIDGE 3
-            </div>
-
-          </div>
-
-
-          {/* =================================================
-              PLATFORMS
-          ================================================= */}
-
-          {stationLayout.map((section, index) => (
+            {/* =================================================
+                FOB 1
+            ================================================= */}
 
             <div
-              key={index}
-              className={classes.platformSection}
+              className={`${classes.fob} ${classes.fobLeft}`}
             >
 
-              {/* =================================================
-                  PLATFORM
-              ================================================= */}
+              <Camera
+                camera={cameras[5]}
+                className={classes.fob1Camera}
+                rotation={90}
+              />
 
-              <div className={classes.platform}>
+              <div className={classes.fobLabel}>
+                FOOT OVER BRIDGE 1
+              </div>
 
-                {/* Platform Cameras */}
-
-                <PlatformCamera
-                  leftCameraIndex={
-                    index === 2 || index === 5
-                      ? -1
-                      : index * 2 + 6
-                  }
-
-                  rightCameraIndex={
-                    index === 0
-                      ? -1
-                      : index * 2 + 7
-                  }
-
-                  leftClass={leftCameraClasses[index]}
-
-                  rightClass={rightCameraClasses[index]}
-                />
+            </div>
 
 
-                {/* Guard */}
+            {/* =================================================
+                FOB 2
+            ================================================= */}
 
-                <Guard
-                  guard={guards[index]}
-                />
+            <div
+              className={`${classes.fob} ${classes.fobCenter}`}
+            >
+
+              <Camera
+                camera={cameras[10]}
+                className={classes.fob2Camera}
+                rotation={-90}
+              />
+
+              <div className={classes.fobLabel}>
+                FOOT OVER BRIDGE 2
+              </div>
+
+            </div>
 
 
-                {/* Platform Label */}
+            {/* =================================================
+                FOB 3
+            ================================================= */}
 
-                <div className={classes.platformTitle}>
-                  {section.platform}
+            <div
+              className={`${classes.fob} ${classes.fobRight}`}
+            >
+
+              <Camera
+                camera={cameras[16]}
+                className={classes.fob3Camera}
+                rotation={90}
+              />
+
+              <div className={classes.fobLabel}>
+                FOOT OVER BRIDGE 3
+              </div>
+
+            </div>
+
+
+            {/* =================================================
+                PLATFORMS
+            ================================================= */}
+
+            {stationLayout.map((section, index) => (
+
+              <div
+                key={index}
+                className={classes.platformSection}
+              >
+
+
+                {/* ================= PLATFORM ================= */}
+
+                <div className={classes.platform}>
+
+
+                  {/* Platform Cameras */}
+
+                  <PlatformCamera
+                    leftCameraIndex={
+                      index === 2 || index === 5
+                        ? -1
+                        : index * 2 + 6
+                    }
+
+                    rightCameraIndex={
+                      index === 0
+                        ? -1
+                        : index * 2 + 7
+                    }
+
+                    leftClass={
+                      leftCameraClasses[index]
+                    }
+
+                    rightClass={
+                      rightCameraClasses[index]
+                    }
+                  />
+
+
+                  {/* Guard */}
+
+                  <Guard
+                    guard={guards[index]}
+                  />
+
+
+                  {/* Platform Label */}
+
+                  <div
+                    className={classes.platformTitle}
+                  >
+                    {section.platform}
+                  </div>
+
+
+                  {/* Top Safety Line */}
+
+                  {index !== 0 && (
+                    <div
+                      className={
+                        classes.safetyLineTop
+                      }
+                    />
+                  )}
+
+
+                  {/* Bottom Safety Line */}
+
+                  {index !== stationLayout.length - 1 && (
+                    <div
+                      className={
+                        classes.safetyLineBottom
+                      }
+                    />
+                  )}
+
                 </div>
 
 
-                {/* Top Safety Line */}
+                {/* =================================================
+                    TRACKS
+                ================================================= */}
 
-                {index !== 0 && (
+                {section.tracks.map((track) => (
+
                   <div
-                    className={classes.safetyLineTop}
-                  />
-                )}
+                    key={track}
+                    className={classes.track}
+                  >
+
+                    {/* Top Rail */}
+
+                    <div
+                      className={classes.topRail}
+                    />
 
 
-                {/* Bottom Safety Line */}
+                    {/* Sleepers */}
 
-                {index !== stationLayout.length - 1 && (
-                  <div
-                    className={classes.safetyLineBottom}
-                  />
-                )}
+                    <div
+                      className={classes.sleepers}
+                    />
+
+
+                    {/* Bottom Rail */}
+
+                    <div
+                      className={classes.bottomRail}
+                    />
+
+
+                    {/* Track Label */}
+
+                    <div
+                      className={classes.trackLabel}
+                    >
+                      TRACK {track}
+                    </div>
+
+                  </div>
+
+                ))}
 
               </div>
 
+            ))}
 
-              {/* =================================================
-                  TRACKS
-              ================================================= */}
-
-              {section.tracks.map((track) => (
-
-                <div
-                  key={track}
-                  className={classes.track}
-                >
-
-                  {/* Top Rail */}
-
-                  <div
-                    className={classes.topRail}
-                  />
+          </div>
 
 
-                  {/* Sleepers */}
+          {/* =================================================
+              EXIT / BOTTOM STATION BUILDING
+          ================================================= */}
 
-                  <div
-                    className={classes.sleepers}
-                  />
+          <div className={classes.bottomBuilding}>
 
+            <BottomStationBuilding />
 
-                  {/* Bottom Rail */}
-
-                  <div
-                    className={classes.bottomRail}
-                  />
+          </div>
 
 
-                  {/* Track Label */}
+          {/* =================================================
+              FULLSCREEN BUTTON
 
-                  <div
-                    className={classes.trackLabel}
-                  >
-                    TRACK {track}
-                  </div>
+              This is temporarily placed here.
 
-                </div>
+              In the next step we will move it
+              precisely into the top-right corner
+              of the entrance section.
+          ================================================= */}
 
-              ))}
+         
 
-            </div>
-
-          ))}
 
         </div>
 
-
-        {/* =================================================
-            EXIT / BOTTOM STATION BUILDING
-        ================================================= */}
-
-        <div className={classes.bottomBuilding}>
-          <BottomStationBuilding />
-        </div>
 
       </div>
 
@@ -318,20 +461,22 @@ const StationLayout = () => {
       {/* =================================================
           LIVE CAMERA SECTION
 
-          This section is intentionally OUTSIDE
-          stationOverview so it appears below the
-          station screen and can be reached by scrolling.
+          OUTSIDE FULLSCREEN
       ================================================= */}
 
       <div
         id="live-cameras"
         className={classes.liveCameraArea}
       >
+
         <LiveCamera />
+
       </div>
+
 
     </Paper>
   );
 };
+
 
 export default StationLayout;

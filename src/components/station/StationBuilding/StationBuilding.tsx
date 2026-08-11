@@ -6,11 +6,40 @@ import StationOffice from "./StationOffice";
 import Shops from "./Shops";
 import PassengerConcourse from "./PassengerConcourse";
 
-const StationBuilding = () => {
-  return (
-    <div  className={classes.wrapper}  >
+interface StationBuildingProps {
+  onFullscreen: () => void;
+  isFullscreen: boolean;
+}
 
-      {/* Upper Building */}
+const StationBuilding = ({
+  onFullscreen,
+  isFullscreen,
+}: StationBuildingProps) => {
+  return (
+    <div className={classes.wrapper}>
+
+      {/* =================================================
+          FULLSCREEN BUTTON
+      ================================================= */}
+
+      <button
+        type="button"
+        className={classes.fullscreenButton}
+        onClick={onFullscreen}
+        aria-label={
+          isFullscreen
+            ? "Exit fullscreen"
+            : "View station in fullscreen"
+        }
+      >
+        ⛶
+      </button>
+
+
+      {/* =================================================
+          UPPER BUILDING
+      ================================================= */}
+
       <div className={classes.building}>
 
         <TicketHall />
@@ -23,7 +52,11 @@ const StationBuilding = () => {
 
       </div>
 
-      {/* Passenger Concourse */}
+
+      {/* =================================================
+          PASSENGER CONCOURSE
+      ================================================= */}
+
       <PassengerConcourse />
 
     </div>
@@ -31,4 +64,3 @@ const StationBuilding = () => {
 };
 
 export default StationBuilding;
-

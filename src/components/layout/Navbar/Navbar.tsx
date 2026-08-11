@@ -1,4 +1,8 @@
-import { Box, Group, Burger } from "@mantine/core";
+import {
+  Box,
+  Group,
+  Burger,
+} from "@mantine/core";
 
 import Logo from "./Logo";
 import SearchBar from "./SearchBar";
@@ -12,34 +16,57 @@ interface NavbarProps {
   toggle: () => void;
 }
 
-const Navbar = ({ opened, toggle }: NavbarProps) => {
+const Navbar = ({
+  opened,
+  toggle,
+}: NavbarProps) => {
+
   return (
     <Box className={classes.navbar}>
 
-      {/* Left Section */}
-      <Group className={classes.leftSection} gap="sm">
+      {/* ================= LEFT ================= */}
+
+      <Group
+        className={classes.leftSection}
+        gap="sm"
+        wrap="nowrap"
+      >
+
+        {/* BURGER - ALL DEVICES */}
 
         <Burger
           opened={opened}
           onClick={toggle}
-          hiddenFrom="lg"
           size="sm"
           className={classes.burger}
         />
+
+        {/* LOGO */}
 
         <Logo />
 
       </Group>
 
-      {/* Search */}
+
+      {/* ================= SEARCH ================= */}
+
       <div className={classes.searchWrapper}>
         <SearchBar />
       </div>
 
-      {/* Right */}
-      <Group className={classes.rightSection} gap="sm">
+
+      {/* ================= RIGHT ================= */}
+
+      <Group
+        className={classes.rightSection}
+        gap="sm"
+        wrap="nowrap"
+      >
+
         <Notification />
+
         <Profile />
+
       </Group>
 
     </Box>

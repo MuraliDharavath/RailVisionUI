@@ -1,12 +1,14 @@
 .container{
     width:100%;
-    min-height:100vh;
+    min-height:0;
     position:relative;
     overflow:hidden;
     margin:0;
     padding:12px;
     box-sizing:border-box;
     border-radius:0 !important;
+    margin-top: 80px;
+    
 }
 
 .mapArea{
@@ -645,3 +647,5 @@
         rotate(90deg);
     z-index:250;
 }
+
+

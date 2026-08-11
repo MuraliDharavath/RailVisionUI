@@ -478,14 +478,29 @@
    BURGER MENU
 ========================================================= */
 
-.burger{
+/*.burger{
 
     display:none;
      margin-top:7%;
     color:white;
+} */
+/* =========================================================
+   BURGER
+========================================================= */
+
+
+.burger {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+
+    flex-shrink: 0;
+
+    margin: 0;
 }
-
-
 
 @media (max-width:1200px){
 

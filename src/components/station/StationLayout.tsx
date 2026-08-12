@@ -1,29 +1,19 @@
 import { Paper } from "@mantine/core";
-
 import { useEffect, useRef, useState } from "react";
-
 import classes from "./StationLayout.module.css";
-
 import StationBuilding from "./StationBuilding/StationBuilding";
 import PlatformCamera from "./Camera/PlatformCamera";
 import Camera from "./Camera/Camera";
-
 import KPISection from "../dashboard/KPISection/KPISection";
-
 import { useCameraContext } from "../../context/CameraProvider";
-
 import BottomStationBuilding from "./BottomStationBuilding/BottomStationBuilding";
-
 import Guard from "./Guard/Guard";
 import { guards } from "../../data/guards";
-
 import LiveCamera from "./LiveCamera/LiveCamera";
 
+import FobStairs from "./FobStairs/FobStairs"; 
 
-// =========================================================
 // STATION DATA
-// =========================================================
-
 const stationLayout = [
   {
     platform: "PLATFORM 1",
@@ -52,9 +42,7 @@ const stationLayout = [
 ];
 
 
-// =========================================================
 // PLATFORM CAMERA CLASSES
-// =========================================================
 
 const leftCameraClasses = [
   classes.platform1Left,
@@ -75,37 +63,29 @@ const rightCameraClasses = [
 ];
 
 
-// =========================================================
+
 // STATION LAYOUT
-// =========================================================
 
 const StationLayout = () => {
 
   const { cameras } = useCameraContext();
 
-  // =======================================================
   // FULLSCREEN
-  // =======================================================
 
   const stationMapRef = useRef<HTMLDivElement>(null);
 
   const [isFullscreen, setIsFullscreen] = useState(false);
 
 
-  // =======================================================
   // FULLSCREEN CHANGE LISTENER
-  // =======================================================
 
   useEffect(() => {
 
     const handleFullscreenChange = () => {
-
       const fullscreenElement = document.fullscreenElement;
-
       setIsFullscreen(
         fullscreenElement === stationMapRef.current
       );
-
     };
 
     document.addEventListener(
@@ -114,20 +94,15 @@ const StationLayout = () => {
     );
 
     return () => {
-
       document.removeEventListener(
         "fullscreenchange",
         handleFullscreenChange
       );
-
     };
-
   }, []);
 
-
-  // =======================================================
   // ENTER / EXIT FULLSCREEN
-  // =======================================================
+
 
   const toggleFullscreen = async () => {
 
@@ -156,47 +131,13 @@ const StationLayout = () => {
 
 
   return (
+
+    //STATION CONTAINER 
     <Paper className={classes.container}>
-
-      {/* =================================================
-          STATION OVERVIEW
-          
-          KPI
-          ↓
-          FULLSCREEN AREA
-              ↓
-          ENTRANCE
-              ↓
-          STATION MAP
-              ↓
-          EXIT
-      ================================================= */}
-
       <div className={classes.stationOverview}>
-
-
-        {/* =================================================
-            KPI SECTION
-
-            KPI stays OUTSIDE fullscreen
-        ================================================= */}
-
         <div className={classes.kpiWrapper}>
-
           <KPISection />
-
         </div>
-
-
-        {/* =================================================
-            FULLSCREEN STATION AREA
-
-            Entrance
-            +
-            Station Map
-            +
-            Exit
-        ================================================= */}
 
         <div
           ref={stationMapRef}
@@ -206,11 +147,6 @@ const StationLayout = () => {
               : ""
           }`}
         >
-
-
-          {/* =================================================
-              TOP STATION BUILDING / ENTRANCE
-          ================================================= */}
 
           <div className={classes.topBuilding}>
 
@@ -222,61 +158,39 @@ const StationLayout = () => {
           </div>
 
 
-          {/* =================================================
-              STATION MAP
-          ================================================= */}
+         
 
           <div
             id="station-map"
             className={classes.stationTracks}
           >
-
-
-            {/* =================================================
-                FOB 1
-            ================================================= */}
-
             <div
               className={`${classes.fob} ${classes.fobLeft}`}
             >
-
               <Camera
                 camera={cameras[5]}
                 className={classes.fob1Camera}
                 rotation={90}
               />
-
               <div className={classes.fobLabel}>
                 FOOT OVER BRIDGE 1
               </div>
-
             </div>
 
-
-            {/* =================================================
-                FOB 2
-            ================================================= */}
 
             <div
               className={`${classes.fob} ${classes.fobCenter}`}
             >
-
               <Camera
                 camera={cameras[10]}
                 className={classes.fob2Camera}
                 rotation={-90}
               />
-
               <div className={classes.fobLabel}>
                 FOOT OVER BRIDGE 2
               </div>
-
             </div>
 
-
-            {/* =================================================
-                FOB 3
-            ================================================= */}
 
             <div
               className={`${classes.fob} ${classes.fobRight}`}
@@ -310,7 +224,12 @@ const StationLayout = () => {
                 {/* ================= PLATFORM ================= */}
 
                 <div className={classes.platform}>
+                   
+                   
 
+  <FobStairs position="30%" />
+<FobStairs position="55%" />
+<FobStairs position="80%" />
 
                   {/* Platform Cameras */}
 
@@ -352,7 +271,6 @@ const StationLayout = () => {
                     {section.platform}
                   </div>
 
-
                   {/* Top Safety Line */}
 
                   {index !== 0 && (
@@ -363,7 +281,6 @@ const StationLayout = () => {
                     />
                   )}
 
-
                   {/* Bottom Safety Line */}
 
                   {index !== stationLayout.length - 1 && (
@@ -373,42 +290,30 @@ const StationLayout = () => {
                       }
                     />
                   )}
-
                 </div>
-
 
                 {/* =================================================
                     TRACKS
                 ================================================= */}
-
                 {section.tracks.map((track) => (
-
                   <div
                     key={track}
                     className={classes.track}
                   >
-
                     {/* Top Rail */}
-
                     <div
                       className={classes.topRail}
                     />
-
-
                     {/* Sleepers */}
-
                     <div
                       className={classes.sleepers}
                     />
-
 
                     {/* Bottom Rail */}
 
                     <div
                       className={classes.bottomRail}
                     />
-
-
                     {/* Track Label */}
 
                     <div
@@ -416,64 +321,22 @@ const StationLayout = () => {
                     >
                       TRACK {track}
                     </div>
-
                   </div>
-
                 ))}
-
               </div>
-
             ))}
-
           </div>
-
-
-          {/* =================================================
-              EXIT / BOTTOM STATION BUILDING
-          ================================================= */}
-
           <div className={classes.bottomBuilding}>
-
             <BottomStationBuilding />
-
           </div>
-
-
-          {/* =================================================
-              FULLSCREEN BUTTON
-
-              This is temporarily placed here.
-
-              In the next step we will move it
-              precisely into the top-right corner
-              of the entrance section.
-          ================================================= */}
-
-         
-
-
         </div>
-
-
       </div>
-
-
-      {/* =================================================
-          LIVE CAMERA SECTION
-
-          OUTSIDE FULLSCREEN
-      ================================================= */}
-
       <div
         id="live-cameras"
         className={classes.liveCameraArea}
       >
-
         <LiveCamera />
-
       </div>
-
-
     </Paper>
   );
 };

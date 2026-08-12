@@ -2,17 +2,17 @@
     width:100%;
     min-height:0;
     position:relative;
-    overflow:hidden;
-    margin:0;
+    margin-top: 80px;
     padding:12px;
     box-sizing:border-box;
     border-radius:0 !important;
-    margin-top: 80px;
+    overflow:visible;
     
 }
 
 .mapArea{
     width:100%;
+    min-height:0;
     position:relative;
     display:flex;
     flex-direction:column;
@@ -48,33 +48,18 @@
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
 /* Wooden floor */
 
 .fob::before {
 
   content: "";
-
   position: absolute;
   inset: 0;
-
   background:
     repeating-linear-gradient(
       0deg,
-
       transparent 0px,
       transparent 18px,
-
       rgba(255,255,255,.12) 18px,
       rgba(255,255,255,.12) 20px
     );
@@ -83,42 +68,28 @@
 /* Railings */
 
 .fob::after {
-
   content: "";
-
   position: absolute;
-
   top: 0;
   bottom: 0;
-
   left: 5px;
   right: 5px;
-
   border-left: 1px solid rgba(255,255,255,.15);
   border-right: 1px solid rgba(255,255,255,.15);
 }
 
 .fobLabel {
-
   position: absolute;
-
   top: 50%;
   left: 50%;
   overflow: hidden;
   transform: translate(-50%,-50%) rotate(180deg);
-
   writing-mode: vertical-rl;
-
   color: white;
-
   font-size: 8px;
-
   font-weight: 700;
-
   letter-spacing: 1px;
-
   text-shadow: 0 1px 3px rgba(0,0,0,.6);
-
   user-select: none;
 }
 
@@ -127,7 +98,6 @@
 ========================================================= */
 
 .stationTracks {
-
   position:relative;
   top: 0;
   left: 0;
@@ -135,8 +105,7 @@
   display: flex;
   flex-direction: column;
   padding: 0;
-  position: relative;
-  overflow:hidden;
+  overflow:visible;
 }
 
 
@@ -155,9 +124,7 @@
 
 
 .platformCameraLeft{
-
     left:50px;
-
     transform:
         translateY(-50%)
         rotate(90deg);
@@ -167,16 +134,13 @@
    position:absolute;
     right:50px;
     transform: translateY(-50%) rotate(180deg);
-
     transform-origin: center;
-
     z-index: 20;
 }
 
 /* =========================================================
    PLATFORM
 ========================================================= */
-
 
 
 .platform {
@@ -193,18 +157,13 @@
             #475569 45%,
             #3f4c5f 100%
         );
-
     border: 1px solid rgba(148,163,184,.28);
-
     border-radius: 10px;
-
     box-shadow:
         inset 0 2px 8px rgba(255,255,255,.08),
         inset 0 -8px 15px rgba(0,0,0,.22),
         0 5px 12px rgba(0,0,0,.22);
-
     overflow: hidden;
-
     z-index: 5;
 }
 
@@ -239,7 +198,6 @@
 ========================================================= */
 
 .track {
-
   position: relative;
   width: 100%;
   height: 20px;
@@ -249,7 +207,6 @@
     radial-gradient(circle at 8px 8px,#5f5f5f 1px,transparent 1.2px),
     #686868;
   background-size:10px 10px;
-
   background:
         linear-gradient(
             180deg,
@@ -259,11 +216,9 @@
 
     border-top: 1px solid rgba(255,255,255,.03);
     border-bottom: 1px solid rgba(255,255,255,.03);
-
     box-shadow:
         inset 0 6px 12px rgba(0,0,0,.35),
         inset 0 -6px 12px rgba(0,0,0,.35);
-
     overflow: hidden;
 }
 
@@ -276,13 +231,9 @@
 .topRail,
 .bottomRail {
     position: absolute;
-
     left: 0;
-
     width: 100%;
-
     height: 1px;
-
     background:
         linear-gradient(
             90deg,
@@ -290,10 +241,8 @@
             #9ca3af,
             #4b5563
         );
-
     box-shadow:
         0 1px 3px rgba(0,0,0,.7);
-
     z-index: 3;
 }
 
@@ -320,13 +269,10 @@
   background:
     repeating-linear-gradient(
       90deg,
-
       transparent 0px,
       transparent 10px,
-
       #5d3f20 10px,
       #5d3f20 13px,
-
       transparent 13px,
       transparent 22px
     );
@@ -336,7 +282,6 @@
 /* Track Label */
 
 .trackLabel {
-
   position:absolute;
   right:20px;
   top:50%;
@@ -347,8 +292,6 @@
   letter-spacing:1px;
   text-transform:uppercase;
 }
-
-
 
 /* Three FOB Positions */
 
@@ -366,16 +309,6 @@
     left: 80%;
     transform: translateX(-50%);
 }
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -459,20 +392,7 @@
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-/* =========================================================
-   LARGE LAPTOP
-========================================================= */
+/* MEDIA QUERIES */
 
 @media (max-width:1400px){
 
@@ -484,12 +404,7 @@
 }
 
 
-/* =========================================================
-   LAPTOP
-========================================================= */
-
 @media (max-width:1200px){
-
     .mapArea{
         transform:scale(.98);
 
@@ -497,10 +412,6 @@
 
 }
 
-
-/* =========================================================
-   TABLET
-========================================================= */
 
 @media (max-width:992px){
 
@@ -512,72 +423,25 @@
 }
 
 
-/* =========================================================
-   MOBILE
-========================================================= */
-
 @media (max-width:768px){
-
     .container{
-
         padding:6px;
-
     }
-
     .mapArea{
         transform:scale(.98);
-
     }
-
 }
 
-
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
 
 @media (max-width:576px){
-
     .mapArea{
         transform:scale(.98);
-
     }
-
 }
 
 
-
-
-/* ==========================================
-   FOB STAIRS
-========================================== */
-
-.leftStair{
-
-    position:absolute;
-    top:20px;
-    left:-58px;
-    transform:scaleX(1);
-    z-index:95;
-}
-
-.rightStair{
-
-    position:absolute;
-    top:20px;
-    left:18px;
-    transform:scaleX(-1);
-    z-index:95;
-}
-
-
-
-/* ==========================================
-   PLATFORM SAFETY LINES
-========================================== */
-
+/*  PLATFORM SAFETY LINES */
 .safetyLineTop{
-
     position:absolute;
     top:4px;
     left:0;
@@ -596,7 +460,6 @@
 }
 
 .safetyLineBottom{
-
     position:absolute;
     bottom:4px;
     left:0;
@@ -616,9 +479,7 @@
 
 
 
-/* ==========================================
-   FOB CAMERAS
-========================================== */
+/* FOB CAMERAS */
 
 .fob1Camera{
 
@@ -647,5 +508,3 @@
         rotate(90deg);
     z-index:250;
 }
-
-

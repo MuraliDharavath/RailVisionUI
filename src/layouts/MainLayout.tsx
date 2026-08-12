@@ -20,11 +20,8 @@ const MainLayout = () => {
 
       navbar={{
         width: 260,
-
-        // Required by Mantine
         breakpoint: "xs",
 
-        // Sidebar closed by default on ALL devices
         collapsed: {
           mobile: !opened,
           desktop: !opened,
@@ -32,33 +29,6 @@ const MainLayout = () => {
       }}
 
       padding={0}
-
-      styles={{
-        root: {
-          height: "100vh",
-          overflow: "hidden",
-        },
-
-        main: {
-          height: "calc(100vh - 70px)",
-          minHeight: 0,
-
-          padding: 0,
-
-          overflowY: "auto",
-          overflowX: "hidden",
-
-          boxSizing: "border-box",
-        },
-
-        navbar: {
-          height: "calc(100vh - 70px)",
-
-          overflow: "hidden",
-
-          zIndex: 9998,
-        },
-      }}
     >
 
       {/* ================= NAVBAR ================= */}
@@ -66,7 +36,6 @@ const MainLayout = () => {
       <AppShell.Header
         style={{
           zIndex: 9999,
-          overflow: "hidden",
         }}
       >
         <Navbar
@@ -78,14 +47,24 @@ const MainLayout = () => {
 
       {/* ================= SIDEBAR ================= */}
 
-      <AppShell.Navbar>
+      <AppShell.Navbar
+        style={{
+          zIndex: 9998,
+        }}
+      >
         <Sidebar />
       </AppShell.Navbar>
 
 
-      {/* ================= MAIN CONTENT ================= */}
+      {/* ================= MAIN ================= */}
 
-      <AppShell.Main>
+      <AppShell.Main
+        style={{
+          minHeight: "100vh",
+          padding: 0,
+          overflowX: "hidden",
+        }}
+      >
         <StationLayout />
       </AppShell.Main>
 

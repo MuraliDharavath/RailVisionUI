@@ -1,0 +1,202 @@
+/* =========================================================
+   FOB STAIRCASE
+   REALISTIC TOP VIEW
+========================================================= */
+
+.wrapper {
+    position: absolute;
+
+    top: -4px;
+
+    width: 100px;
+    height: 48px;
+
+    transform: translateX(-50%);
+
+    z-index: 80;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   TOP LANDING
+   DIRECTLY CONNECTS TO FOB
+========================================================= */
+
+.topLanding {
+    position: absolute;
+
+    top: -1px;
+    left: 50%;
+
+    width: 22px;
+    height: 8px;
+
+    transform: translateX(-50%);
+
+   
+ 
+    border:
+        1px solid #633f20;
+
+    border-radius: 2px;
+
+    z-index: 10;
+
+    box-shadow:
+        0 1px 3px rgba(0,0,0,.45);
+}
+
+
+/* Small highlight on FOB connection */
+
+.landingSurface {
+    position: absolute;
+
+    left: 3px;
+    right: 3px;
+
+    top: 2px;
+
+    height: 2px;
+
+    background:
+        rgba(255,255,255,.28);
+
+    border-radius: 2px;
+}
+
+
+/* =========================================================
+   STAIRCASE BODY
+========================================================= */
+
+.staircase {
+    position: absolute;
+
+    top: 15px;
+    left: 50%;
+    width: 94px;
+    height: 35px;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    justify-content: flex-start;
+
+    gap: 0;
+
+    z-index: 5;
+}
+
+
+/* =========================================================
+   INDIVIDUAL STEP
+========================================================= */
+
+.step {
+    position: relative;
+
+    height: 3px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   STEP TOP / TREAD
+========================================================= */
+
+.tread {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    border-top:
+        1px solid rgba(255,255,255,.45);
+    border-left:
+        1px solid rgba(70,40,20,.6);
+
+    border-right: 1px solid rgba(70,40,20,.6);
+
+    box-shadow:
+        0 1px 2px rgba(0,0,0,.45);
+    height: 3px;
+    
+}
+
+
+
+
+
+
+
+
+/* =========================================================
+   STEP RISER
+========================================================= */
+
+.riser {
+    position: absolute;
+
+    left: 2px;
+    right: 2px;
+
+    top: 3px;
+
+    height: 2px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #59636d,
+            #303841
+        );
+
+    border-bottom:
+        1px solid rgba(0,0,0,.45);
+}
+
+
+/* =========================================================
+   BOTTOM PLATFORM LANDING
+========================================================= */
+
+.bottomLanding {
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 1px;
+
+    width: 90px;
+    height: 4px;
+
+    transform: translateX(-50%);
+
+    background:
+        linear-gradient(
+            180deg,
+            #8d969e,
+            #555e67
+        );
+
+    border:
+        1px solid #3f474f;
+
+    border-radius: 2px;
+
+    box-shadow:
+        0 2px 3px rgba(0,0,0,.4);
+
+    z-index: 20;
+}
+
